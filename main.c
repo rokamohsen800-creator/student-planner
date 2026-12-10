@@ -15,6 +15,7 @@ int main()
 
         printf("1. Add a new task\n");
         printf("2. View all tasks\n");
+        printf("3. search for a task\n");
         printf("3. Exit\n");
 
         printf("Enter your choice: ");
@@ -39,8 +40,35 @@ int main()
                     printf("%d. %s\n", i + 1, tasks[i]);
                 }
                 break;
+                case 3:
+{
+    char searchTask[100];
+    int found = 0;
 
-            case 3:
+    printf("Enter task name to search: ");
+    fgets(searchTask, 100, stdin);
+
+    searchTask[strcspn(searchTask, "\n")] = '\0';
+
+    for(int i = 0; i < count; i++)
+    {
+        if(strcmp(tasks[i], searchTask) == 0)
+        {
+            printf("Task found: %s\n", tasks[i]);
+            found = 1;
+            break;
+        }
+    }
+
+    if(found == 0)
+    {
+        printf("Task not found!\n");
+    }
+
+    break;
+}
+
+            case 4:
                 printf("Goodbye!\n");
                 break;
 
@@ -48,7 +76,7 @@ int main()
                 printf("Invalid choice!\n");
         }
 
-    } while(choice != 3);
+    } while(choice != 4);
 
     return 0;
 }
