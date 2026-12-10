@@ -11,3 +11,5 @@ that helps students organize their study tasks.
 
 ## Language
 C Programming Language
+## Project Status
+The project is currently working successfully.
